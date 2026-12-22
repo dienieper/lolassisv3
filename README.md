@@ -18,3 +18,6 @@
 A integração usa a API local não oficial do cliente Riot (LCU), que pode mudar conforme atualizações do League of Legends. A correção do fluxo de runas foi validada por sintaxe, mas precisa ser testada com o cliente LoL aberto para confirmar a criação/ativação na sua conta.
 
 As builds, runas e fragmentos são consultados em uma fonte de dados da comunidade por campeão e rota (região global, Esmeralda+). As rotas Top, Jungle, Mid, ADC e Support são traduzidas para as posições usadas pela fonte. A consulta precisa de conexão com a internet; alterações na página ou no formato dos dados podem exigir atualização do aplicativo.
+
+## Para visualizar o projeto:
+https://dienieper.github.io/lolassisv3/
