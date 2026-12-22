@@ -7,12 +7,11 @@
 - Se o limite de páginas for atingido, o app permite escolher explicitamente uma página editável para substituir.
 
 ## Executar no Windows
-1. Instale Node.js LTS.
-2. Extraia o ZIP.
-3. Abra o terminal dentro da pasta do projeto.
-4. Execute `npm install`.
-5. Para testar: `npm run dev`.
-6. Para gerar o instalador: `npm run dist`.
+1 clone o projeto
+2. Abra o terminal dentro da pasta do projeto.
+3. Execute `npm install`.
+4. Para testar: `npm run dev`.
+5. Para gerar o instalador: `npm run dist`.
 
 
 ## Observações
