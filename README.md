@@ -22,12 +22,3 @@ As builds, runas e fragmentos são consultados em uma fonte de dados da comunida
 ## Para visualizar o projeto:
 https://dienieper.github.io/lolassisv3/
 
-## Publicar a busca web
-A busca de builds no navegador usa a API em `api/builds.js`, hospedada na Vercel. O app desktop continua consultando a fonte diretamente.
-
-1. Importe este repositório na Vercel e mantenha a raiz do projeto como `.`. A configuração `vercel.json` publica o site e a API.
-2. Depois do primeiro deploy, copie o domínio da Vercel.
-3. No GitHub, abra **Settings → Secrets and variables → Actions → Variables** e crie a variável `VITE_BUILD_API_URL` com o valor `https://SEU-DOMINIO.vercel.app/api/builds`.
-4. Execute novamente o workflow **Deploy to GitHub Pages** em **Actions**.
-
-O endereço da Vercel é público e não deve conter tokens ou senhas.
