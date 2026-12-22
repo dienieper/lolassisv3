@@ -13,7 +13,7 @@
 4. Execute `npm install`.
 5. Para testar: `npm run dev`.
 6. Para gerar o instalador: `npm run dist`.
-7. O instalador ficará em `release/`.
+
 
 ## Observações
 A integração usa a API local não oficial do cliente Riot (LCU), que pode mudar conforme atualizações do League of Legends. A correção do fluxo de runas foi validada por sintaxe, mas precisa ser testada com o cliente LoL aberto para confirmar a criação/ativação na sua conta.
