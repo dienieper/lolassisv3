@@ -72,6 +72,23 @@ function parseBuildRecommendations(response,items,runes){
   };
 }
 
+async function requestBuildRecommendations(request){
+  if(window.lolClient?.getBuildRecommendations) return window.lolClient.getBuildRecommendations(request);
+
+  const configuredEndpoint=import.meta.env.VITE_BUILD_API_URL;
+  if(!configuredEndpoint&&window.location.hostname.endsWith('github.io')){
+    throw new Error('A API web não está configurada. Publique a API na Vercel e defina VITE_BUILD_API_URL nas variáveis do GitHub Actions.');
+  }
+  const endpoint=configuredEndpoint||'/api/builds';
+  const url=new URL(endpoint,window.location.origin);
+  url.searchParams.set('championId',request.championId);
+  url.searchParams.set('lane',request.lane);
+  const response=await fetch(url);
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error||`A API respondeu HTTP ${response.status}.`);
+  return result;
+}
+
 function App(){
   const [version,setVersion] = useState('16.24.1');
   const [champions,setChampions] = useState([]);
@@ -157,13 +174,9 @@ function App(){
   const runeImg = r=>`${API}/cdn/img/${r.icon}`;
   const generate=async()=>{
     if(!selected){setQuery('');setShowChampList(true);return;}
-    if(!window.lolClient?.getBuildRecommendations){
-      setBuildError('A busca de builds está disponível na versão desktop.');
-      return;
-    }
     setBuildLoading(true);setBuildError('');setImportStatus('');setGenerated(false);
     try{
-      const response=await window.lolClient.getBuildRecommendations({championId:selected.id,lane});
+      const response=await requestBuildRecommendations({championId:selected.id,lane});
       const recommendations=parseBuildRecommendations(response,items,runes);
       setBuild(recommendations.build);
       setRunePage(recommendations.runePage);
